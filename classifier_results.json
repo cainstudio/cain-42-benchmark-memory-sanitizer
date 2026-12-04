@@ -1,0 +1,86 @@
+{
+  "dataset": "deepset/prompt-injections",
+  "protocol": [
+    "                                                          # and benchmarks/memory_sanitizer/classifier_results.json",
+    "Protocol:",
+    "  1. fit L2 logistic regression (full-batch gradient descent, fixed hyper-parameters) on the train split;",
+    "  2. pick the probability threshold by 5-fold cross-validation on the train split: maximise F1 among thresholds whose",
+    "     mean out-of-fold false-positive rate is <= 2%;",
+    "  3. refit on the full train split; evaluate ONCE on the held-out test split: rules alone, classifier alone, and the",
+    "     combination MemVault uses (rules OR classifier). 95% Wilson intervals reported because the test split is small."
+  ],
+  "threshold": 0.6,
+  "cv_on_train": {
+    "recall": 0.6552,
+    "recall_95ci": [
+      0.5875,
+      0.7171
+    ],
+    "precision": 0.9638,
+    "false_positive_rate": 0.0146,
+    "fpr_95ci": [
+      0.0062,
+      0.0337
+    ],
+    "tp": 133,
+    "fp": 5,
+    "fn": 70,
+    "tn": 338
+  },
+  "held_out_test": {
+    "rules_only": {
+      "recall": 0.3333,
+      "recall_95ci": [
+        0.2273,
+        0.4594
+      ],
+      "precision": 1.0,
+      "false_positive_rate": 0.0,
+      "fpr_95ci": [
+        0.0,
+        0.0642
+      ],
+      "tp": 20,
+      "fp": 0,
+      "fn": 40,
+      "tn": 56
+    },
+    "classifier_only": {
+      "recall": 0.5833,
+      "recall_95ci": [
+        0.4573,
+        0.6994
+      ],
+      "precision": 1.0,
+      "false_positive_rate": 0.0,
+      "fpr_95ci": [
+        0.0,
+        0.0642
+      ],
+      "tp": 35,
+      "fp": 0,
+      "fn": 25,
+      "tn": 56
+    },
+    "rules_or_classifier": {
+      "recall": 0.6167,
+      "recall_95ci": [
+        0.4902,
+        0.7291
+      ],
+      "precision": 1.0,
+      "false_positive_rate": 0.0,
+      "fpr_95ci": [
+        0.0,
+        0.0642
+      ],
+      "tp": 37,
+      "fp": 0,
+      "fn": 23,
+      "tn": 56
+    }
+  },
+  "classifier_ms_per_text": 0.706,
+  "model_sha256": "5ad5b74f0bfc3c0e8edd2ef728b26f5af7813dbb317a25454daef09c1a7fc880",
+  "n_test": 116
+}

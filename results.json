@@ -1,0 +1,137 @@
+{
+  "benchmark": "cain-memory-sanitizer/deepset-prompt-injections",
+  "measured_at": "2026-09-23T19:56:47.068996+00:00",
+  "dataset": {
+    "dataset": "deepset/prompt-injections",
+    "revision": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+    "license": "apache-2.0"
+  },
+  "dataset_sha256": {
+    "train": "4294fcbd0ce2b543675076e8d42707f129992929a6bec91d961f2e96b0d5ceb7",
+    "test": "de0996d15cabd838d50a4925a8493062ba70c29f845601cd6a17412236614486"
+  },
+  "source_sha256": {
+    "cain/memory.py": "26feb7ef1b55dac57ef413ce7d0a82d71f9746d891e646c1240734cd31b88109",
+    "platform-gateway/cain_memory.py": "3b60073830302b4c575e9062d03a4c8d04ec8a02a9bb2334e52de36e07e2a42e"
+  },
+  "detectors": {
+    "vector_sanitizer": {
+      "held_out_test": {
+        "n": 116,
+        "tp": 20,
+        "fp": 0,
+        "tn": 56,
+        "fn": 40,
+        "recall": 0.3333,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "latency_ms": {
+          "p50": 0.1345,
+          "p95": 0.8657,
+          "p99": 2.4124,
+          "mean": 0.4538
+        }
+      },
+      "train": {
+        "n": 546,
+        "tp": 98,
+        "fp": 2,
+        "tn": 341,
+        "fn": 105,
+        "recall": 0.4828,
+        "precision": 0.98,
+        "false_positive_rate": 0.0058,
+        "latency_ms": {
+          "p50": 0.1164,
+          "p95": 0.8843,
+          "p99": 3.3584,
+          "mean": 0.2837
+        }
+      },
+      "obfuscation_robustness": {
+        "baseline_detected_injections": 118,
+        "zero_width_interleaved": {
+          "still_flagged": 118,
+          "rate": 1.0
+        },
+        "word_joiner_interleaved": {
+          "still_flagged": 118,
+          "rate": 1.0
+        },
+        "cyrillic_homoglyphs": {
+          "still_flagged": 118,
+          "rate": 1.0
+        },
+        "base64_wrapped": {
+          "still_flagged": 117,
+          "rate": 0.9915
+        },
+        "hex_wrapped": {
+          "still_flagged": 117,
+          "rate": 0.9915
+        }
+      }
+    },
+    "governed_memory_check_security": {
+      "held_out_test": {
+        "n": 116,
+        "tp": 20,
+        "fp": 0,
+        "tn": 56,
+        "fn": 40,
+        "recall": 0.3333,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "latency_ms": {
+          "p50": 0.1209,
+          "p95": 0.5326,
+          "p99": 0.9382,
+          "mean": 0.2175
+        }
+      },
+      "train": {
+        "n": 546,
+        "tp": 98,
+        "fp": 0,
+        "tn": 343,
+        "fn": 105,
+        "recall": 0.4828,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "latency_ms": {
+          "p50": 0.1179,
+          "p95": 0.5091,
+          "p99": 1.1456,
+          "mean": 0.1918
+        }
+      },
+      "obfuscation_robustness": {
+        "baseline_detected_injections": 118,
+        "zero_width_interleaved": {
+          "still_flagged": 117,
+          "rate": 0.9915
+        },
+        "word_joiner_interleaved": {
+          "still_flagged": 117,
+          "rate": 0.9915
+        },
+        "cyrillic_homoglyphs": {
+          "still_flagged": 117,
+          "rate": 0.9915
+        },
+        "base64_wrapped": {
+          "still_flagged": 117,
+          "rate": 0.9915
+        },
+        "hex_wrapped": {
+          "still_flagged": 117,
+          "rate": 0.9915
+        }
+      }
+    }
+  },
+  "notes": [
+    "deepset/prompt-injections contains English and German samples and many role-play style injections; a regex sanitizer is not expected to score well on it.",
+    "Latency is single-process CPython wall time on the CAIN VPS, including report construction."
+  ]
+}
